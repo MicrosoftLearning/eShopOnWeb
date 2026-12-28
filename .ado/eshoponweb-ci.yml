@@ -37,9 +37,14 @@ stages:
     - task: DotNetCoreCLI@2
       displayName: Publish
       inputs:
-        command: 'publish'
+        command: publish
         publishWebProjects: true
-        arguments: '-o $(Build.ArtifactStagingDirectory)'
+        arguments: >-
+          --configuration Release
+          --runtime linux-x64
+          --self-contained true
+          -o $(Build.ArtifactStagingDirectory)
+        zipAfterPublish: true
     
     - task: PublishPipelineArtifact@1
       displayName: Publish Artifacts ADO - Website
